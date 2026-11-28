@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Queen ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap');
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #050505;
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Starry Background */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* App Container */
+        .app-container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .step {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            width: 100%;
+        }
+
+        .step.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* Bear GIFs */
+        .bear-gif {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            margin-bottom: 10px;
+            border-radius: 15px;
+            z-index: 2;
+        }
+
+        /* Polaroids */
+        .polaroid {
+            width: 160px;
+            background: white;
+            padding: 8px 8px 20px 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: rotate(var(--rotation)) translateY(var(--y-offset, 0));
+            transition: all 0.3s;
+            margin-bottom: 20px;
+            z-index: 1;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .polaroid.top-crop img {
+            object-position: top;
+        }
+
+        .media-stack {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: -20px; /* Slight overlap */
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        /* Typography & Neon */
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #ffb7c5;
+            text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+            font-size: 2rem;
+            margin: 5px 0;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+        }
+
+        /* Buttons */
+        .btn {
+            background: transparent;
+            border: 2px solid #ff00ff;
+            color: #fff;
+            padding: 10px 25px;
+            font-size: 0.9rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 10px #ff00ff;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 20px #ff00ff;
+        }
+
+        /* Love Note Cards */
+        .love-card {
+            background: rgba(255, 183, 197, 0.2);
+            border: 1px solid rgba(255, 0, 255, 0.5);
+            backdrop-filter: blur(8px);
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: #fff;
+            position: absolute;
+            z-index: 5;
+            animation: float 4s infinite ease-in-out;
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+            white-space: nowrap;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .pos-top-left { top: -30px; left: -10px; }
+        .pos-top-right { top: -30px; right: -10px; }
+        .pos-mid-left { top: 30%; left: -20px; }
+        .pos-mid-right { top: 30%; right: -20px; }
+        .pos-bottom-right { bottom: -20px; right: -10px; }
+
+        /* Gift Box */
+        .gift-container {
+            cursor: pointer;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+
+        .gift-box {
+            font-size: 70px;
+        }
+
+        /* Final Shayari */
+        .shayari {
+            font-style: italic;
+            color: #ffb7c5;
+            font-size: 1.2rem;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="stars"></div>
+
+    <div class="app-container">
+        
+        <!-- Step 1 -->
+        <div class="step active" id="step1">
+            <div class="love-card pos-top-left">Missing you... 🥺</div>
+            <div class="media-stack">
+                <div class="polaroid" style="--rotation: -5deg">
+                    <img src="images/IMG_20260125_213600.jpg" alt="Memory 1">
+                </div>
+                <img src="https://media.tenor.com/T0_V7v0V2S8AAAAi/milk-mocha.gif" class="bear-gif" alt="Sad Bear">
+            </div>
+            <p>It's late night... I've been walking for hours... I'm holding something heavy... not in hands, but in my heart...</p>
+            <button class="btn" onclick="nextStep(1, 2)">Let me talk...</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step" id="step2">
+            <div class="love-card pos-top-right">My everything ❤️</div>
+            <div class="media-stack">
+                <img src="https://media.tenor.com/Z86T5N6Rj0AAAAAi/milk-and-mocha-bear-consoling.gif" class="bear-gif" alt="Consoling Bears">
+                <div class="polaroid top-crop" style="--rotation: 5deg">
+                    <img src="images/IMG_20260523_200217.jpg" alt="Memory 2">
+                </div>
+            </div>
+            <h2>I'm Sorry...</h2>
+            <p>I know I hurt you... You didn't deserve that. I am so sorry.</p>
+            <div class="love-card pos-mid-left">Forgive me? 🙏</div>
+            <button class="btn" onclick="nextStep(2, 3)">Read my letter...</button>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" id="step3">
+            <div class="love-card pos-top-left">Pure Love ✨</div>
+            <div class="media-stack">
+                <div class="polaroid" style="--rotation: -3deg">
+                    <img src="images/IMG_4262.JPG" alt="Memory 3">
+                </div>
+            </div>
+            <p>Every corner of my mind is filled with us. Without you, everything feels empty. I can't breathe right without your presence.</p>
+            <div class="love-card pos-mid-right">Always yours 💍</div>
+            <button class="btn" onclick="nextStep(3, 4)">I need you...</button>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step" id="step4">
+            <div class="love-card pos-top-right">Need a hug... 🤗</div>
+            <div class="media-stack">
+                <div class="polaroid" style="--rotation: -4deg">
+                    <img src="images/IMG_4267.JPG" alt="Memory 4">
+                </div>
+                <img src="https://media.tenor.com/p_o6lV9n_68AAAAi/bear-hug.gif" class="bear-gif" alt="Hug Bears">
+            </div>
+            <p>I don't need anything fancy right now... Just your arms around me, that's all I want. Can we start over?</p>
+            <div class="love-card pos-mid-left">I love you 💖</div>
+            <button class="btn" onclick="nextStep(4, 5)">Send a hug</button>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step" id="step5">
+            <div class="love-card pos-top-left">Surprise! 🎁</div>
+            <div class="media-stack">
+                <div class="polaroid" style="--rotation: 3deg">
+                    <img src="images/IMG_20260125_213600.jpg" alt="Memory 5">
+                </div>
+                <div class="gift-container" onclick="nextStep(5, 6)">
+                    <div class="gift-box">🎁</div>
+                </div>
+            </div>
+            <p>I have something special for you...<br><strong>Click the gift!</strong></p>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="step" id="step6">
+            <div class="media-stack">
+                <div class="polaroid" style="--rotation: 3deg">
+                    <img src="images/1.jpeg" alt="Our Special Memory">
+                </div>
+                <img src="https://media.tenor.com/26Mh52_iU4UAAAAi/milk-and-mocha.gif" class="bear-gif" alt="Bear Flower">
+            </div>
+            <h2>For You, My Love</h2>
+            <div class="shayari">
+                Mana ki humne tumhara dil dukhaya hai,<br>
+                Par isme tumhara hi aks samaya hai.<br>
+                Maaf kar do is nadan ko ae jaan,<br>
+                Tumhari muskurahat ne hi humein jeena sikhaya hai.<br><br>
+                <strong>- Always Yours, Shahid ❤️</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Create Stars
+        const starsContainer = document.getElementById('stars');
+        const starCount = 100;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            star.style.animationDelay = Math.random() * 5 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Navigation Logic
+        function nextStep(current, next) {
+            const currentStep = document.getElementById('step' + current);
+            const nextStep = document.getElementById('step' + next);
+
+            currentStep.style.opacity = '0';
+            
+            setTimeout(() => {
+                currentStep.classList.remove('active');
+                nextStep.classList.add('active');
+                setTimeout(() => {
+                    nextStep.style.opacity = '1';
+                }, 50);
+            }, 800);
+        }
+    </script>
+</body>
+</html>

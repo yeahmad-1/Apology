@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: apology-site
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
